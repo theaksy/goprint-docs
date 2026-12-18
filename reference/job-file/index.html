@@ -678,6 +678,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -943,6 +949,90 @@
     
   
     QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/calendars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/collages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photo collages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/quotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pricing a job
   
 
     
@@ -2427,6 +2517,12 @@
 <td>Fade the image's edge (its shape's) softly to paper over this % of its shorter side; 0 is a sharp edge.</td>
 </tr>
 <tr>
+<td><code>inputs[].flip</code></td>
+<td>boolean</td>
+<td></td>
+<td>Mirror the image left to right, after its crop and before its turn (the job's mirror flips whole pages).</td>
+</tr>
+<tr>
 <td><code>inputs[].names</code></td>
 <td>array of string</td>
 <td>at most 1000 items</td>
@@ -2449,6 +2545,30 @@
 <td>string</td>
 <td></td>
 <td>Source profile override: file path or built-in name (srgb, sgray). FR-IN-3.</td>
+</tr>
+<tr>
+<td><code>inputs[].removeBackground</code></td>
+<td>object</td>
+<td></td>
+<td>Make the image's plain background transparent, so it prints as paper, takes the background colour, or is left out of a cut round the artwork.</td>
+</tr>
+<tr>
+<td><code>inputs[].removeBackground.colour</code></td>
+<td>string</td>
+<td>pattern <code>^#[0-9A-Fa-f]{6}$</code></td>
+<td>The background's colour; white if not given.</td>
+</tr>
+<tr>
+<td><code>inputs[].removeBackground.everywhere</code></td>
+<td>boolean</td>
+<td></td>
+<td>Take the colour everywhere, not only where it joins the image's edges (which keeps white inside the design).</td>
+</tr>
+<tr>
+<td><code>inputs[].removeBackground.tolerance</code></td>
+<td>number</td>
+<td>0 to 50</td>
+<td>How far from the colour still counts, % of full scale; 0 or left out: 8.</td>
 </tr>
 <tr>
 <td><code>inputs[].shape</code></td>
@@ -2557,6 +2677,12 @@
 <td>number</td>
 <td>0 to 1</td>
 <td>Required. Centre of the text down the image (fraction).</td>
+</tr>
+<tr>
+<td><code>inputs[].turn</code></td>
+<td>integer</td>
+<td><code>0</code>, <code>90</code>, <code>180</code>, <code>270</code></td>
+<td>Turn the image clockwise by this many degrees, after its crop.</td>
 </tr>
 <tr>
 <td><code>inputs[].zoom</code></td>

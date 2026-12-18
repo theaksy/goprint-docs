@@ -676,6 +676,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -941,6 +947,90 @@
     
   
     QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/calendars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/collages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photo collages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/quotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pricing a job
   
 
     
@@ -3248,6 +3338,44 @@ entry before it is built.</p>
 <h2 id="unreleased"><a href="https://github.com/theaksy/goprint/compare/v0.1.12...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>More than one text on an image.</strong> "+ Add text" in the text panel adds
+  another text with its own font, size, colour and place (a date under a
+  name); tabs switch between them. Any of them can hold <code>{name}</code>.</li>
+<li><strong>Quotes.</strong> "Quote…" under Print adds up the ink and paper for every
+  page of the job, then the blank's cost, other costs and your markup, and
+  gives a price each and in total for any quantity, ready to copy into a
+  message. The blank's cost is remembered for each preset.</li>
+<li><strong>Mark proof.</strong> Beside the mockup's "Save picture…", "Mark proof" writes
+  PROOF across the saved picture, so a customer's approval copy cannot be
+  printed instead of the product. The choice is remembered.</li>
+<li><strong>Photo collages.</strong> "Add a collage…" puts several of the job's photos
+  into one design, with a gap and background colour, choosing the rows
+  that crop the photos least (three side by side on a mug, four two by two
+  on a slate). Each photo keeps its crop, turn and mirror. On the command
+  line: <code>goprint collage</code>.</li>
+<li><strong>Save as PDF.</strong> "Save as PDF…" under Print saves the job as it would
+  print (colours, mirroring, layout) as one PDF, with the printer profile
+  embedded so the colours stay the same anywhere: to keep, or to send. On
+  the command line: <code>--printer virtual --to-file job.pdf</code>.</li>
+<li><strong>Blank designs.</strong> "Add a blank design…" makes a plain design the size
+  of the print area (or a size you choose), white or a colour, adds it and
+  opens the text panel: for jobs that are only a name or a message.</li>
+<li><strong>Calendars.</strong> "Add a calendar…" draws a month, with one of the job's
+  images as a photo on top, or the whole year, at the size you choose,
+  and adds it as an image: for calendar slates, mouse mats and magnets.
+  Command line: <code>goprint calendar 2027 --month 1 --photo beach.jpg -o january.png</code>.</li>
+<li><strong>Turn and mirror one image.</strong> ↻ and ⇋ on an image card turn it 90°
+  at a time and mirror it left to right, without changing the rest of
+  the page. Command line: <code>--turn 90</code>, <code>--flip</code>.</li>
+<li><strong>Mockup pictures for customers.</strong> With a mug or tumbler mockup shown,
+  "Save picture…" saves a PNG of the product from both sides, to send
+  for approval before printing.</li>
+<li><strong>Remove background.</strong> "Remove background" on an image card makes a
+  plain background (white, or a colour you pick) transparent, so a logo
+  saved as a JPEG can go on a coloured background, a cut round the
+  artwork or a DTF underbase without its white box. Only the background
+  joined to the edges goes, keeping white inside the design, unless you
+  tick "inside too". Command line: <code>--remove-background white:12</code>.</li>
 <li><strong>Documentation site.</strong> Getting started, step-by-step workflows with
   pictures, guides to colour management, sublimation, paper and
   borderless printing, a reference for every setting, command and file,
@@ -3633,6 +3761,9 @@ entry before it is built.</p>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Shapes with Fill scaling.</strong> A circle on a Fill preset, such as 4x6
+  borderless, had its sides cut off by the crop to the page. An image
+  cut to a shape is now fitted whole instead.</li>
 <li><strong>Grid (n-up) with empty Columns or Rows.</strong> Choosing Grid in the window
   showed "job is invalid" until both boxes were filled, though they say
   "auto". Now an empty box is automatic: GoPrint picks the grid that

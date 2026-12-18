@@ -678,6 +678,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -943,6 +949,90 @@
     
   
     QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/calendars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/collages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photo collages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/quotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pricing a job
   
 
     
@@ -1676,6 +1766,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#goprint-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint calendar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#goprint-chart" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1713,6 +1814,17 @@
     <span class="md-ellipsis">
       
         goprint chart verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-collage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint collage
       
     </span>
   </a>
@@ -2903,6 +3015,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#goprint-calendar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint calendar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#goprint-chart" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2940,6 +3063,17 @@
     <span class="md-ellipsis">
       
         goprint chart verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-collage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint collage
       
     </span>
   </a>
@@ -3587,6 +3721,31 @@ to one zip file (the API token is left out). Restore it on the new PC with 'gopr
 <p>Flags:</p>
 <div class="highlight"><pre><span></span><code>  -h, --help   help for backup
 </code></pre></div>
+<h2 id="goprint-calendar">goprint calendar<a class="headerlink" href="#goprint-calendar" title="Permanent link">&para;</a></h2>
+<p>Make a calendar as a PNG at 300 dpi: one month (--month 1 to 12), a grid of
+its days under its name, or the whole year as twelve small months. A photo
+(--photo) fills the top. Print it on its own, or add it to a layout like any
+image: calendar slates, mouse mats, panels and fridge magnets.</p>
+<p>Sizes default to 200×150 mm for a month (200×280 with a photo) and
+297×210 mm for a year.</p>
+<div class="highlight"><pre><span></span><code>goprint calendar YEAR [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint calendar 2027 --month 1 --photo beach.jpg -o january.png
+  goprint calendar 2027 -o year.png --size 297x210 --sunday
+  goprint print year.png --preset sublimation-mouse-mat-a4
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --accent string   colour of the titles and weekends, #rrggbb (red if not given)
+      --colour string   colour of the days, #rrggbb (dark grey if not given)
+      --font string     a font file for the text, or "bold" (Go Sans if not given)
+  -h, --help            help for calendar
+      --month int       the month, 1 to 12; 0 for the whole year
+  -o, --out string      the PNG to write
+      --photo string    a photo for the top of the calendar
+      --size string     printed size WIDTHxHEIGHT in mm (each 40 to 1000)
+      --sunday          start weeks on Sunday (Monday otherwise)
+</code></pre></div>
 <h2 id="goprint-chart">goprint chart<a class="headerlink" href="#goprint-chart" title="Permanent link">&para;</a></h2>
 <p>Charts for checking or building printer profiles (phase 6).</p>
 <ol>
@@ -3660,6 +3819,27 @@ the fit reported here only shows how well it follows its own patches.</p>
       --json             print the report as JSON
   -p, --profile string   printer profile (required)
       --worst int        list this many of the largest errors (default 10)
+</code></pre></div>
+<h2 id="goprint-collage">goprint collage<a class="headerlink" href="#goprint-collage" title="Permanent link">&para;</a></h2>
+<p>Arrange photos into one PNG at 300 dpi, each cropped from its middle to fill
+its cell, with a gap between them. GoPrint chooses the rows so the photos
+are cropped least: three photos on a mug wrap go side by side, four on a
+square slate two by two. Print it on its own, or add it to a layout like
+any image.</p>
+<div class="highlight"><pre><span></span><code>goprint collage PHOTO... [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint collage a.jpg b.jpg c.jpg -o mug.png --size 200x90
+  goprint collage *.jpg -o slate.png --size 200x200 --gap 4 --background "#ffffff" --border
+  goprint print mug.png --preset sublimation-mug
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --background string   colour of the gaps, #rrggbb (white if not given)
+      --border              put the gap round the outside too
+      --gap float           space between the photos in mm (0 to 50) (default 3)
+  -h, --help                help for collage
+  -o, --out string          the PNG to write
+      --size string         printed size WIDTHxHEIGHT in mm (each 20 to 1000) (default "200x90")
 </code></pre></div>
 <h2 id="goprint-convert">goprint convert<a class="headerlink" href="#goprint-convert" title="Permanent link">&para;</a></h2>
 <p>Convert an image between ICC profiles at its own resolution</p>
@@ -3881,7 +4061,8 @@ sent as PWG Raster, the way Windows sends what applications print.</p>
 <p>Print images through the colour pipeline.</p>
 <p>The virtual printer (the default) writes per-channel 16-bit TIFF separations,
 a composite TIFF with the output profile embedded, and a manifest.json with
-input and output hashes.</p>
+input and output hashes. With --to-file job.pdf it saves the pages as one
+PDF instead, in the output profile's colours with the profile embedded.</p>
 <p>Any other name is an installed printer, printed in driver mode: GoPrint
 applies the output profile and sends RGB with Windows colour management
 off. The driver's OWN colour correction must also be off: set it once with
@@ -3900,6 +4081,7 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
   goprint print photo.jpg --paper 4x6 --save-job photo-job.json --dry-run
   goprint print mug.png --printer "EPSON ET-2860 Series" --driver-settings et2860.devmode --mirror
   goprint print photo.jpg --printer "Microsoft Print to PDF" --to-file proof.pdf
+  goprint print mug.png --preset sublimation-mug --printer virtual --to-file mug.pdf   # the job as a PDF
   goprint print *.jpg --template contact --marks crop          # contact sheet
   goprint print a.jpg b.jpg --template nup --cols 2 --rows 2 --copies 2 --gap 5
   goprint print logo.png --template step --cell 50x50 --gap 3 --marks crop --bleed 2
@@ -3909,101 +4091,105 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
   goprint print brochure.pdf --pages 1-2 --scaling actual          # PDF pages at their real size
 </code></pre></div>
 <p>Flags:</p>
-<div class="highlight"><pre><span></span><code>      --anchor string             center or n, ne, e, se, s, sw, w, nw (default "center")
-      --auto-levels               set each image's levels from its own darkest and lightest tones
-      --background string         colour (#rrggbb) for transparent parts of images, which otherwise print as paper (no ink)
-      --black-only                ask the driver for black and white (black ink only on most printers); prints neutral greys
-      --bleed float               bleed in mm: the image extends this far past its crop marks
-      --bleed-mode string         how the bleed is filled: enlarge (grow the image), mirror (reflect its edges) or stretch (repeat its edge pixels) (default "enlarge")
-      --border string             draw a border inside each image's edge (round its --shape): #rrggbb[:W], W its width in % of the shorter side (3 if not given)
-      --borderless                print to the paper's edges, with overspray (the driver must allow borderless)
-      --bpc                       black point compensation (default true)
-      --brightness float          image correction: brightness, -100 to 100
-      --bw string                 black and white: neutral, warm, cool, sepia, tint (--tone-hue, --tone-strength); off for colour
-      --caption string            caption under each image: {name}, {file}, {index}, {w}, {h}
-      --caption-pt float          caption size in points (default 8)
-      --cell string               step and repeat cell size in mm, e.g. 50x50
-      --cols int                  grid columns (nup, contact; a maximum for step; 0: automatic)
-      --contrast float            image correction: contrast, -100 to 100
-      --copies int                copies of each image (default 1)
-      --cut-contour               cut file: follow each image's artwork (what is not paper white) instead of its trim box
-      --cut-file string           also write an SVG cut file (trim boxes, or each image's --shape; registration targets) for print and cut
-      --cut-offset float          cut file: how far outside the artwork a contour cut runs, in mm (0 to 10)
-      --cyan-red float            colour balance: -100 (cyan) to 100 (red)
-      --dots                      direct mode: also write each ink's screened dots as TIFFs into --out
-      --dpi string                device resolution, e.g. 720 or 1440x720 (default "720")
-      --driver-settings string    driver settings file saved by 'goprint printer setup'
-      --dry-run                   validate (and save) the job without printing; for a direct: printer, also render it and report the ink it would lay
-      --duplex string             manual: print the odd pages, wait while you turn the sheets over, then print the even pages
-      --fade float                fade each image's edge (round its --shape) softly to paper over this % of its shorter side
-      --fill                      then more copies of each image in turn until the last page is full (nup, contact, nest)
-      --filter string             resampling filter: lanczos3, mitchell, bicubic, bilinear, nearest (default "lanczos3")
-      --force                     print even if the job kind does not match the printer's ink
-      --gamma float               image correction: mid-tone gamma, 0.2 to 5 (above 1 is lighter) (default 1)
-      --gap float                 gap between images in mm
-      --halftone string           film halftone: lpi[,angle[,dot]], dot round, ellipse, square, line or fm (stochastic), e.g. 55,22.5,ellipse; 0 for off
-  -h, --help                      help for print
-      --ink-limit float           most ink in one place, percent (100–400; 0 none): for transfer papers that bleed or ghost
-      --intent string             rendering intent: perceptual, relative, saturation, absolute (default "relative")
-      --job string                load settings from a job file
-      --linearisation string      direct mode: ink curves made by 'goprint direct linearise'
-      --magenta-green float       colour balance: -100 (magenta) to 100 (green)
-      --manifest string           write the job manifest here (real printers)
-      --margins string            margins in mm: one value, or top,right,bottom,left (default "3")
-      --marks string              printer's marks: crop, registration, strip, cut (cut lines round each image), comma-separated, or none
-      --media-type string         driver paper type by name, e.g. "Epson Matte" (see 'goprint printer caps')
-      --mirror                    mirror the page (sublimation and film)
-      --names string              file of names, one per line, or a CSV with a "name" column: each image prints once per name
-      --negative                  print a negative (film)
-      --no-composite              write only per-channel separations
-      --orders string             order list: a CSV with an Image (or File, Design) column and optional Copies, Name and Note columns; each row's design is printed, a name on it once per copy
-  -o, --out string                virtual printer output folder (default "goprint-out")
-      --overspray float           borderless: how far in mm the image runs past each paper edge (default 2)
-      --pages string              for PDFs: the pages to print, such as 1,3-5 (default: every page)
-      --paper string              paper size: A4, Letter, 4x6, A3+, or 210x297mm / 8.5x11in; roll:610 (or roll:610x3000mm, the longest page) for roll paper cut to the layout's length (default "A4")
-      --paper-type string         kind of paper: plain, glossy, matte or fine-art (GoPrint picks the driver's paper type for it)
-      --pdf-box string            PDF pages: the page box to print: crop (as viewers show), trim (the finished size), bleed, media or art (default "crop")
-      --percent float             scale to this percent of actual size
-      --poster-overlap float      poster: overlap between tiles in mm (default 10)
-      --poster-width float        poster: finished width in mm
-      --preset string             apply a preset (a file, or a shipped or saved preset by name, e.g. sublimation-mug) before the job and flags
-      --printer string            printer: virtual, an installed printer's name, or an IPP Everywhere printer's URI (ipp://host/ipp/print) (default "virtual")
-  -p, --profile string            output (printer) profile: file, system profile name, or srgb (default "srgb")
-      --proof-intent string       with --simulate: absolute (print its paper white) or relative (default "absolute")
-      --rotate string             auto, 0, 90, 180, 270 (default "auto")
-      --rows int                  grid rows (nup, contact; a maximum for step; 0: automatic)
-      --saturation float          image correction: saturation, -100 (grey) to 100
-      --save-job string           save the final settings as a job file
-      --scaling string            fit, fill, actual (default "fit")
-      --shape string              cut each image to a shape: circle (the oval filling it), or rounded[:R] (corners of R% of the shorter side, 10 if not given)
-      --sharpen string            output sharpening: amount[,radius mm], e.g. 0.8 or 1,0.15; 0 for off
-      --simulate string           proof another printing condition: profile of the press to simulate, e.g. ISOcoated_v2_eci.icc
-      --source-profile string     override the images' source profile
-      --spot stringArray          print a spot colour by its Lab value: a name from 'goprint spot list', or #RRGGBB=L,a,b (repeatable)
-      --stock string              paper stock by name ('goprint stock list'): its paper type, profile, ink limit and dry time
-      --taper string              bend each image for a tapered cup: TOPxBOTTOMxHEIGHT in mm (the printed band's diameters and height), e.g. 90x60x150
-      --template string           page layout: single, nup, contact, step, poster, nest (pack sizes onto few pages) (default "single")
-      --text string               text to draw on each image ("\n" starts a new line; {name} is replaced by each of --names)
-      --text-arc float            bend the text round a circle: the degrees it spans, positive arching up (the top of a round coaster), negative curving down (the bottom)
-      --text-colour string        text colour, #rrggbb (default "#000000")
-      --text-fit float            the widest the text may be, as a fraction of the image width (e.g. 0.9): longer text is made smaller; 0 for no limit
-      --text-font string          text font: a font file, or "bold" (default Go Sans)
-      --text-outline string       draw a line of this colour (#rrggbb) round the letters
-      --text-outline-size float   the outline's thickness, % of the text size (default 6)
-      --text-pos string           centre of the text, x,y as fractions of the image (0,0 top left) (default "0.5,0.85")
-      --text-size float           text size, % of the image height (default 10)
-      --to-file string            send a real printer's output to this file instead of the device
-      --tone-hue float            black-and-white tint hue, 0 to 360 degrees (0 red, 60 yellow, 120 green, 240 blue); with --bw tint (default 35)
-      --tone-strength float       black-and-white tint strength, 0 to 100; with --bw tint (default 50)
-      --tray string               paper source, by the driver's name (see 'goprint printer caps')
-      --wait                      wait for the spooler to finish the job (real printers) (default true)
-      --wait-timeout duration     how long to wait for the spooler (default 5m0s)
-      --white string              white ink plate (DTF, white-ink printers): both (each page, then its white), white (white pages only), colour (colour only) or off
-      --white-choke float         keep the white this many mm inside the colour's edge (0–2)
-      --white-density float       white ink in % (1–100) (default 100)
-      --white-from string         where the white goes: ink (where colour prints) or image (under each whole image) (default "ink")
-      --yellow-blue float         colour balance: -100 (yellow) to 100 (blue)
-  -y, --yes                       print to the preset's or job file's printer without asking (for scripts)
+<div class="highlight"><pre><span></span><code>      --anchor string                  center or n, ne, e, se, s, sw, w, nw (default "center")
+      --auto-levels                    set each image's levels from its own darkest and lightest tones
+      --background string              colour (#rrggbb) for transparent parts of images, which otherwise print as paper (no ink)
+      --black-only                     ask the driver for black and white (black ink only on most printers); prints neutral greys
+      --bleed float                    bleed in mm: the image extends this far past its crop marks
+      --bleed-mode string              how the bleed is filled: enlarge (grow the image), mirror (reflect its edges) or stretch (repeat its edge pixels) (default "enlarge")
+      --border string                  draw a border inside each image's edge (round its --shape): #rrggbb[:W], W its width in % of the shorter side (3 if not given)
+      --borderless                     print to the paper's edges, with overspray (the driver must allow borderless)
+      --bpc                            black point compensation (default true)
+      --brightness float               image correction: brightness, -100 to 100
+      --bw string                      black and white: neutral, warm, cool, sepia, tint (--tone-hue, --tone-strength); off for colour
+      --caption string                 caption under each image: {name}, {file}, {index}, {w}, {h}
+      --caption-pt float               caption size in points (default 8)
+      --cell string                    step and repeat cell size in mm, e.g. 50x50
+      --cols int                       grid columns (nup, contact; a maximum for step; 0: automatic)
+      --contrast float                 image correction: contrast, -100 to 100
+      --copies int                     copies of each image (default 1)
+      --cut-contour                    cut file: follow each image's artwork (what is not paper white) instead of its trim box
+      --cut-file string                also write an SVG cut file (trim boxes, or each image's --shape; registration targets) for print and cut
+      --cut-offset float               cut file: how far outside the artwork a contour cut runs, in mm (0 to 10)
+      --cyan-red float                 colour balance: -100 (cyan) to 100 (red)
+      --dots                           direct mode: also write each ink's screened dots as TIFFs into --out
+      --dpi string                     device resolution, e.g. 720 or 1440x720 (default "720")
+      --driver-settings string         driver settings file saved by 'goprint printer setup'
+      --dry-run                        validate (and save) the job without printing; for a direct: printer, also render it and report the ink it would lay
+      --duplex string                  manual: print the odd pages, wait while you turn the sheets over, then print the even pages
+      --fade float                     fade each image's edge (round its --shape) softly to paper over this % of its shorter side
+      --fill                           then more copies of each image in turn until the last page is full (nup, contact, nest)
+      --filter string                  resampling filter: lanczos3, mitchell, bicubic, bilinear, nearest (default "lanczos3")
+      --flip                           mirror each image left to right (--mirror flips whole pages, as sublimation needs)
+      --force                          print even if the job kind does not match the printer's ink
+      --gamma float                    image correction: mid-tone gamma, 0.2 to 5 (above 1 is lighter) (default 1)
+      --gap float                      gap between images in mm
+      --halftone string                film halftone: lpi[,angle[,dot]], dot round, ellipse, square, line or fm (stochastic), e.g. 55,22.5,ellipse; 0 for off
+  -h, --help                           help for print
+      --ink-limit float                most ink in one place, percent (100–400; 0 none): for transfer papers that bleed or ghost
+      --intent string                  rendering intent: perceptual, relative, saturation, absolute (default "relative")
+      --job string                     load settings from a job file
+      --linearisation string           direct mode: ink curves made by 'goprint direct linearise'
+      --magenta-green float            colour balance: -100 (magenta) to 100 (green)
+      --manifest string                write the job manifest here (real printers)
+      --margins string                 margins in mm: one value, or top,right,bottom,left (default "3")
+      --marks string                   printer's marks: crop, registration, strip, cut (cut lines round each image), comma-separated, or none
+      --media-type string              driver paper type by name, e.g. "Epson Matte" (see 'goprint printer caps')
+      --mirror                         mirror the page (sublimation and film)
+      --names string                   file of names, one per line, or a CSV with a "name" column: each image prints once per name
+      --negative                       print a negative (film)
+      --no-composite                   write only per-channel separations
+      --orders string                  order list: a CSV with an Image (or File, Design) column and optional Copies, Name and Note columns; each row's design is printed, a name on it once per copy
+  -o, --out string                     virtual printer output folder (default "goprint-out")
+      --overspray float                borderless: how far in mm the image runs past each paper edge (default 2)
+      --pages string                   for PDFs: the pages to print, such as 1,3-5 (default: every page)
+      --paper string                   paper size: A4, Letter, 4x6, A3+, or 210x297mm / 8.5x11in; roll:610 (or roll:610x3000mm, the longest page) for roll paper cut to the layout's length (default "A4")
+      --paper-type string              kind of paper: plain, glossy, matte or fine-art (GoPrint picks the driver's paper type for it)
+      --pdf-box string                 PDF pages: the page box to print: crop (as viewers show), trim (the finished size), bleed, media or art (default "crop")
+      --percent float                  scale to this percent of actual size
+      --poster-overlap float           poster: overlap between tiles in mm (default 10)
+      --poster-width float             poster: finished width in mm
+      --preset string                  apply a preset (a file, or a shipped or saved preset by name, e.g. sublimation-mug) before the job and flags
+      --printer string                 printer: virtual, an installed printer's name, or an IPP Everywhere printer's URI (ipp://host/ipp/print) (default "virtual")
+  -p, --profile string                 output (printer) profile: file, system profile name, or srgb (default "srgb")
+      --proof-intent string            with --simulate: absolute (print its paper white) or relative (default "absolute")
+      --remove-background string       make each image's plain background transparent: white, or #rrggbb, with :TOL for the tolerance in % (8 if not given), e.g. white:12; only where it joins the edges, unless --remove-background-everywhere
+      --remove-background-everywhere   with --remove-background: take the colour everywhere, inside the design too
+      --rotate string                  auto, 0, 90, 180, 270 (default "auto")
+      --rows int                       grid rows (nup, contact; a maximum for step; 0: automatic)
+      --saturation float               image correction: saturation, -100 (grey) to 100
+      --save-job string                save the final settings as a job file
+      --scaling string                 fit, fill, actual (default "fit")
+      --shape string                   cut each image to a shape: circle (the oval filling it), or rounded[:R] (corners of R% of the shorter side, 10 if not given)
+      --sharpen string                 output sharpening: amount[,radius mm], e.g. 0.8 or 1,0.15; 0 for off
+      --simulate string                proof another printing condition: profile of the press to simulate, e.g. ISOcoated_v2_eci.icc
+      --source-profile string          override the images' source profile
+      --spot stringArray               print a spot colour by its Lab value: a name from 'goprint spot list', or #RRGGBB=L,a,b (repeatable)
+      --stock string                   paper stock by name ('goprint stock list'): its paper type, profile, ink limit and dry time
+      --taper string                   bend each image for a tapered cup: TOPxBOTTOMxHEIGHT in mm (the printed band's diameters and height), e.g. 90x60x150
+      --template string                page layout: single, nup, contact, step, poster, nest (pack sizes onto few pages) (default "single")
+      --text string                    text to draw on each image ("\n" starts a new line; {name} is replaced by each of --names)
+      --text-arc float                 bend the text round a circle: the degrees it spans, positive arching up (the top of a round coaster), negative curving down (the bottom)
+      --text-colour string             text colour, #rrggbb (default "#000000")
+      --text-fit float                 the widest the text may be, as a fraction of the image width (e.g. 0.9): longer text is made smaller; 0 for no limit
+      --text-font string               text font: a font file, or "bold" (default Go Sans)
+      --text-outline string            draw a line of this colour (#rrggbb) round the letters
+      --text-outline-size float        the outline's thickness, % of the text size (default 6)
+      --text-pos string                centre of the text, x,y as fractions of the image (0,0 top left) (default "0.5,0.85")
+      --text-size float                text size, % of the image height (default 10)
+      --to-file string                 send a real printer's output to this file instead of the device; with the virtual printer, a .pdf to save the pages in
+      --tone-hue float                 black-and-white tint hue, 0 to 360 degrees (0 red, 60 yellow, 120 green, 240 blue); with --bw tint (default 35)
+      --tone-strength float            black-and-white tint strength, 0 to 100; with --bw tint (default 50)
+      --tray string                    paper source, by the driver's name (see 'goprint printer caps')
+      --turn int                       turn each image clockwise by 90, 180 or 270 degrees (after its crop)
+      --wait                           wait for the spooler to finish the job (real printers) (default true)
+      --wait-timeout duration          how long to wait for the spooler (default 5m0s)
+      --white string                   white ink plate (DTF, white-ink printers): both (each page, then its white), white (white pages only), colour (colour only) or off
+      --white-choke float              keep the white this many mm inside the colour's edge (0–2)
+      --white-density float            white ink in % (1–100) (default 100)
+      --white-from string              where the white goes: ink (where colour prints) or image (under each whole image) (default "ink")
+      --yellow-blue float              colour balance: -100 (yellow) to 100 (blue)
+  -y, --yes                            print to the preset's or job file's printer without asking (for scripts)
 </code></pre></div>
 <h2 id="goprint-printer">goprint printer<a class="headerlink" href="#goprint-printer" title="Permanent link">&para;</a></h2>
 <p>Printer capabilities, driver settings and jobs</p>

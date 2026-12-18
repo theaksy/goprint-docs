@@ -680,6 +680,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -958,6 +964,90 @@
     
   
     QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calendars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calendars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photo collages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quotes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pricing a job
   
 
     
@@ -2208,17 +2298,27 @@ its edges, or given a background colour.</p>
   width is a percentage of the shorter side.</li>
 <li><strong>Fade edges</strong>: the image fades to paper over that percentage of the
   shorter side, following the shape.</li>
-<li><strong>Background</strong> (images with transparent parts only): fills the
-  transparent parts with a colour, which otherwise print as bare paper.</li>
+<li><strong>Remove background</strong>: makes a plain background (white unless you
+  pick another colour) transparent. Only the background joined to the
+  image's edges goes, so white inside the design stays; tick <strong>inside
+  too</strong> to take it everywhere. Raise the % for JPEG speckles or a soft
+  shadow. The cleared parts print as paper, take the <strong>Background</strong>
+  colour, and are left out of a <a href="../print-and-cut/">cut round the artwork</a>.</li>
+<li><strong>Background</strong> (images with transparent parts, or a removed
+  background): fills the transparent parts with a colour, which otherwise
+  print as bare paper.</li>
 <li><strong>Same for all</strong> gives every image the same shape, border and fade.</li>
 </ul>
 <p><img alt="The image card" src="../../img/shots/image-card.png" /></p>
-<p>For round coasters, use a square crop and <strong>Circle</strong>. If you cut the
+<p>For round coasters, use a square crop and <strong>Circle</strong>. A shaped image is
+always printed whole: with <strong>Fill (crop)</strong> scaling it is fitted instead,
+so its outline is never cut off. If you cut the
 prints out with a machine, the cut file follows the shape too: see
 <a href="../print-and-cut/">Print and cut</a>.</p>
 <div class="highlight"><pre><span></span><code>goprint<span class="w"> </span>print<span class="w"> </span>coaster.png<span class="w"> </span>--shape<span class="w"> </span>circle<span class="w"> </span>--border<span class="w"> </span><span class="s2">"#ffffff:4"</span>
 goprint<span class="w"> </span>print<span class="w"> </span>panel.png<span class="w"> </span>--shape<span class="w"> </span>rounded:15<span class="w"> </span>--fade<span class="w"> </span><span class="m">10</span>
 goprint<span class="w"> </span>print<span class="w"> </span>logo.png<span class="w"> </span>--background<span class="w"> </span><span class="s2">"#1040c0"</span>
+goprint<span class="w"> </span>print<span class="w"> </span>logo.jpg<span class="w"> </span>--remove-background<span class="w"> </span>white:12<span class="w"> </span>--background<span class="w"> </span><span class="s2">"#1040c0"</span>
 </code></pre></div>
 
 
