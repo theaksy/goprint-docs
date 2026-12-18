@@ -4118,6 +4118,7 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
       --dry-run                        validate (and save) the job without printing; for a direct: printer, also render it and report the ink it would lay
       --duplex string                  manual: print the odd pages, wait while you turn the sheets over, then print the even pages
       --fade float                     fade each image's edge (round its --shape) softly to paper over this % of its shorter side
+      --fade-colour string             with --fade: fade the edge to this colour (#rrggbb; #000000 for a vignette) instead of paper
       --fill                           then more copies of each image in turn until the last page is full (nup, contact, nest)
       --filter string                  resampling filter: lanczos3, mitchell, bicubic, bilinear, nearest (default "lanczos3")
       --flip                           mirror each image left to right (--mirror flips whole pages, as sublimation needs)
@@ -4136,9 +4137,10 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
       --marks string                   printer's marks: crop, registration, strip, cut (cut lines round each image), comma-separated, or none
       --media-type string              driver paper type by name, e.g. "Epson Matte" (see 'goprint printer caps')
       --mirror                         mirror the page (sublimation and film)
-      --names string                   file of names, one per line, or a CSV with a "name" column: each image prints once per name
+      --names string                   file of names, one per line, or a CSV with a "name" column: each image prints once per name; the CSV's other columns fill {column} in --text
       --negative                       print a negative (film)
       --no-composite                   write only per-channel separations
+      --numbers string                 print each image once per number, as for --names: a range such as 1-50, or 001-120 for leading zeros ({name} in --text is the number)
       --orders string                  order list: a CSV with an Image (or File, Design) column and optional Copies, Name and Note columns; each row's design is printed, a name on it once per copy
   -o, --out string                     virtual printer output folder (default "goprint-out")
       --overspray float                borderless: how far in mm the image runs past each paper edge (default 2)
@@ -4169,6 +4171,8 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
       --taper string                   bend each image for a tapered cup: TOPxBOTTOMxHEIGHT in mm (the printed band's diameters and height), e.g. 90x60x150
       --template string                page layout: single, nup, contact, step, poster, nest (pack sizes onto few pages) (default "single")
       --text string                    text to draw on each image ("\n" starts a new line; {name} is replaced by each of --names)
+      --text-align string              line up a text of several lines: left, centre or right (default centre)
+      --text-angle float               turn the text clockwise by this many degrees round its centre (negative: anticlockwise)
       --text-arc float                 bend the text round a circle: the degrees it spans, positive arching up (the top of a round coaster), negative curving down (the bottom)
       --text-colour string             text colour, #rrggbb (default "#000000")
       --text-fit float                 the widest the text may be, as a fraction of the image width (e.g. 0.9): longer text is made smaller; 0 for no limit
@@ -4176,7 +4180,10 @@ sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
       --text-outline string            draw a line of this colour (#rrggbb) round the letters
       --text-outline-size float        the outline's thickness, % of the text size (default 6)
       --text-pos string                centre of the text, x,y as fractions of the image (0,0 top left) (default "0.5,0.85")
+      --text-shadow string             draw a soft shadow of this colour (#rrggbb) below and right of the text
+      --text-shadow-size float         how far the shadow falls, % of the text size (default 8)
       --text-size float                text size, % of the image height (default 10)
+      --text-spacing float             room added between letters, % of the text size (negative: closer)
       --to-file string                 send a real printer's output to this file instead of the device; with the virtual printer, a .pdf to save the pages in
       --tone-hue float                 black-and-white tint hue, 0 to 360 degrees (0 red, 60 yellow, 120 green, 240 blue); with --bw tint (default 35)
       --tone-strength float            black-and-white tint strength, 0 to 100; with --bw tint (default 50)

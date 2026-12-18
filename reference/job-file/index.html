@@ -2517,6 +2517,18 @@
 <td>Fade the image's edge (its shape's) softly to paper over this % of its shorter side; 0 is a sharp edge.</td>
 </tr>
 <tr>
+<td><code>inputs[].fadeColour</code></td>
+<td>string</td>
+<td>pattern <code>^(#[0-9a-fA-F]{6})?$</code></td>
+<td>What the edge fades to (#rrggbb); empty is paper. Black gives a vignette.</td>
+</tr>
+<tr>
+<td><code>inputs[].fields</code></td>
+<td>array of string</td>
+<td>at most 20 items; each pattern <code>^[^{}    A-Z]+$</code></td>
+<td>The columns of a names list (lower case): {column} in the text is replaced by each row's cell.</td>
+</tr>
+<tr>
 <td><code>inputs[].flip</code></td>
 <td>boolean</td>
 <td></td>
@@ -2526,7 +2538,7 @@
 <td><code>inputs[].names</code></td>
 <td>array of string</td>
 <td>at most 1000 items</td>
-<td>Print the image once per name, with {name} in its text replaced.</td>
+<td>Print the image once per name, with {name} in its text replaced. With fields, each is a row: its cells joined by tabs.</td>
 </tr>
 <tr>
 <td><code>inputs[].offsetMM</code></td>
@@ -2619,6 +2631,18 @@
 <td>Text drawn on the image before it is placed.</td>
 </tr>
 <tr>
+<td><code>inputs[].text[].align</code></td>
+<td>string</td>
+<td><code>""</code>, <code>"left"</code>, <code>"center"</code>, <code>"centre"</code>, <code>"right"</code></td>
+<td>Line up a text of several lines: left, right or centred ("").</td>
+</tr>
+<tr>
+<td><code>inputs[].text[].angle</code></td>
+<td>number</td>
+<td>-360 to 360</td>
+<td>Turn the text clockwise by this many degrees round its centre; 0 is level.</td>
+</tr>
+<tr>
 <td><code>inputs[].text[].arc</code></td>
 <td>number</td>
 <td>-360 to 360</td>
@@ -2655,10 +2679,28 @@
 <td>The outline's thickness, % of the font size; 0 = 6.</td>
 </tr>
 <tr>
+<td><code>inputs[].text[].shadow</code></td>
+<td>string</td>
+<td>pattern <code>^(#[0-9a-fA-F]{6})?$</code></td>
+<td>Colour (#rrggbb) of a soft shadow below and right of the text; empty: none.</td>
+</tr>
+<tr>
+<td><code>inputs[].text[].shadowSize</code></td>
+<td>number</td>
+<td>0 to 50</td>
+<td>How far the shadow falls, % of the font size; 0 = 8.</td>
+</tr>
+<tr>
 <td><code>inputs[].text[].size</code></td>
 <td>number</td>
 <td>0 to 100</td>
 <td>Font size, % of the image height; 0 = 10.</td>
+</tr>
+<tr>
+<td><code>inputs[].text[].spacing</code></td>
+<td>number</td>
+<td>-20 to 200</td>
+<td>Room added between letters, % of the font size (negative: closer); 0 is the font's own.</td>
 </tr>
 <tr>
 <td><code>inputs[].text[].text</code></td>

@@ -958,6 +958,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="One print per name">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#more-than-a-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More than a name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numbered-prints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbered prints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2397,6 +2425,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="One print per name">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#more-than-a-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More than a name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numbered-prints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numbered prints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2434,29 +2490,84 @@
 <h2 id="text-on-a-design">Text on a design<a class="headerlink" href="#text-on-a-design" title="Permanent link">&para;</a></h2>
 <p><strong>Add text…</strong> on an image card opens the text panel. Type the text (it can
 have several lines), choose the font, size, colour and position, and the
-preview shows it on the design.</p>
+preview shows it on the design. While the panel is open, drag on the
+image in the preview to move the text (or use the <strong>Across</strong> and <strong>Down</strong>
+sliders).</p>
 <p><img alt="The text panel" src="../../img/shots/text-dialog.png" /></p>
 <ul>
 <li><strong>Outline</strong> draws a contrasting edge round the letters, so they read on
   a busy picture.</li>
+<li><strong>Shadow</strong> puts a soft shadow below and to the right of the text, so it
+  lifts off a photo. <strong>Distance</strong> is how far it falls.</li>
+<li><strong>Lines</strong> lines up a text of several lines on the left or right, as for an
+  address; centred is the default.</li>
 <li><strong>Shrink long text to fit</strong> makes a long name smaller rather than letting
   it run off the design.</li>
 <li><strong>Curve</strong> bends the text into an arch (or a dip, below zero). Double-click
   the slider to straighten it.</li>
+<li><strong>Spacing</strong> spaces the letters out (or, to the left, draws them closer).
+  Double-click the slider for the font's own spacing.</li>
+<li><strong>Turn</strong> turns the text round its centre, to run up the side of a design
+  or sit at a jaunty angle. Double-click the slider to level it.</li>
 <li><strong>+ Add text</strong> puts another text on the same image, with its own font,
   size, colour and place: a date under a name, say. <strong>Text 1</strong>, <strong>Text 2</strong>
   and so on switch between them; <strong>Remove text</strong> removes the one shown.</li>
+<li><strong>Copy these texts to every image</strong> puts the image's texts on all the
+  other images in the job, replacing theirs: a caption or logo line on a
+  whole batch of photos. <strong>Undo</strong> puts theirs back.</li>
 </ul>
 <h3 id="text-with-no-picture">Text with no picture<a class="headerlink" href="#text-with-no-picture" title="Permanent link">&para;</a></h3>
 <p>For a job that is only words (a name on a plain mug, a message on a
 coaster), click <strong>Add a blank design…</strong> under the images. It makes a plain
 design the size of the print area (change the width and height if you
 like), adds it, and opens the text panel. Leave <strong>Fill with a colour</strong> off
-and only the text prints; tick it for a coloured background.</p>
+and only the text prints; tick it for a coloured background, and tick
+<strong>Fade to</strong> as well for a background that fades smoothly into a second
+colour: top to bottom, left to right, corner to corner, or from the middle
+out.</p>
 <h2 id="one-print-per-name">One print per name<a class="headerlink" href="#one-print-per-name" title="Permanent link">&para;</a></h2>
 <p>Type names in <strong>Names, one per line</strong>, or click <strong>Import names from a
 file…</strong> (a text file, or a CSV with a column headed Name). Put <code>{name}</code> in
 the text where the name goes. The design then prints once per name.</p>
+<h3 id="more-than-a-name">More than a name<a class="headerlink" href="#more-than-a-name" title="Permanent link">&para;</a></h3>
+<p>A spreadsheet can fill in more than names. Save it as CSV with a column
+headed <strong>Name</strong> and others beside it, such as <strong>Year</strong> and <strong>Message</strong>,
+and import it: each row is one print, and <code>{year}</code>, <code>{message}</code> and so on
+in the text are filled in from that row's cells (<code>{name}</code> from the Name
+column). The names box shows each row's cells separated by <code>|</code>; you can
+edit them there.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Year</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emma</td>
+<td>2026</td>
+<td>Happy birthday</td>
+</tr>
+<tr>
+<td>Leo</td>
+<td>2027</td>
+<td>Get well soon</td>
+</tr>
+</tbody>
+</table>
+<p>With the text <code>{name} {year}</code> on one line and <code>{message}</code> below, this
+prints two mugs: "Emma 2026 / Happy birthday" and "Leo 2027 / Get well
+soon". On the command line, <code>--names list.csv</code> does the same.</p>
+<h3 id="numbered-prints">Numbered prints<a class="headerlink" href="#numbered-prints" title="Permanent link">&para;</a></h3>
+<p>For raffle tickets, numbered team shirts or a limited run ("No. 7 of 50"),
+click <strong>Numbers…</strong> under the names. Give the first and last number, any
+text to go before or after each (such as <code>No.</code>), and tick <strong>Leading
+zeros</strong> for 001, 002 … The names list fills with the numbers, and the
+design prints once for each.</p>
+<p>On the command line, <code>--numbers 1-50</code> does the same (<code>--numbers 001-050</code>
+for leading zeros), with <code>{name}</code> in <code>--text</code> standing for the number.</p>
 <h2 id="order-lists">Order lists<a class="headerlink" href="#order-lists" title="Permanent link">&para;</a></h2>
 <p><strong>Import an order list…</strong> under the images reads a spreadsheet saved as
 CSV, one row per item:</p>
@@ -2483,6 +2594,10 @@ CSV, one row per item:</p>
 <tr>
 <td>Order (or Note)</td>
 <td>Your reference, shown with the job</td>
+</tr>
+<tr>
+<td>Any other</td>
+<td>Fills <code>{heading}</code> in the design's text: a <strong>Year</strong> column fills <code>{year}</code></td>
 </tr>
 </tbody>
 </table>

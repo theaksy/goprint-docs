@@ -3338,6 +3338,35 @@ entry before it is built.</p>
 <h2 id="unreleased"><a href="https://github.com/theaksy/goprint/compare/v0.1.12...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>Vignettes.</strong> "Fade edges" can fade to a colour instead of paper:
+  black for a photo vignette (<code>--fade-colour</code> on the command line).</li>
+<li><strong>Copy text to every image.</strong> "Copy these texts to every image" in the
+  text panel puts an image's texts on all the others in the job.</li>
+<li><strong>Letter spacing.</strong> The text panel's <strong>Spacing</strong> slider spaces letters
+  out or draws them closer (<code>--text-spacing</code> on the command line).</li>
+<li><strong>Snap to the middle.</strong> An image dragged near the middle of its space
+  snaps to it, with a guide line; hold Alt to place it freely.</li>
+<li><strong>Fill in several columns.</strong> A names list saved from a spreadsheet with
+  a Name column and others (Year, Message, Size…) fills <code>{year}</code>,
+  <code>{message}</code> and so on in the text from each row, as well as <code>{name}</code>.
+  Order lists' other columns fill in the same way.</li>
+<li><strong>Drag text into place.</strong> With the text panel open, dragging on the
+  image in the preview moves the text.</li>
+<li><strong>Paste images.</strong> Ctrl+V in the window adds a picture copied in another
+  program (a screenshot, an image from a web page or a design program) or
+  image files copied in File Explorer.</li>
+<li><strong>Fading backgrounds.</strong> A blank design can fade from one colour to
+  another: top to bottom, left to right, corner to corner or from the
+  middle out ("Fade to" in Add a blank design…).</li>
+<li><strong>Numbered prints.</strong> "Numbers…" in the text panel fills the names list
+  with a run of numbers (with text before or after, and leading zeros if
+  you like), so a design prints once per number: raffle tickets, team
+  shirts, limited runs. On the command line: <code>--numbers 1-50</code>.</li>
+<li><strong>Turned, aligned and shadowed text.</strong> The text panel's <strong>Turn</strong> slider
+  turns a text round its centre; <strong>Lines</strong> lines up several lines on the
+  left or right; <strong>Shadow</strong> adds a soft shadow in any colour. On the command
+  line: <code>--text-angle</code>, <code>--text-align</code>, <code>--text-shadow</code> and
+  <code>--text-shadow-size</code>.</li>
 <li><strong>More than one text on an image.</strong> "+ Add text" in the text panel adds
   another text with its own font, size, colour and place (a date under a
   name); tabs switch between them. Any of them can hold <code>{name}</code>.</li>
@@ -3761,6 +3790,7 @@ entry before it is built.</p>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li>A one-column names list headed "Name" no longer prints "Name" as a name.</li>
 <li><strong>Shapes with Fill scaling.</strong> A circle on a Fill preset, such as 4x6
   borderless, had its sides cut off by the crop to the page. An image
   cut to a shape is now fitted whole instead.</li>
