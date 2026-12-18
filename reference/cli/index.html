@@ -1,0 +1,4456 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Colour-managed printing for sublimation and photo work, with exact, repeatable control.">
+      
+      
+      
+        <link rel="canonical" href="https://theaksy.github.io/goprint-docs/reference/cli/">
+      
+      
+        <link rel="prev" href="../presets/">
+      
+      
+        <link rel="next" href="../job-file/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Command line - GoPrint</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#command-line-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="GoPrint" class="md-header__button md-logo" aria-label="GoPrint" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GoPrint
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Command line
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Use light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Use dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Use dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Follow the system"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Follow the system" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/theaksy/goprint-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    theaksy/goprint-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../workflows/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workflows
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../developers/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="GoPrint" class="md-nav__button md-logo" aria-label="GoPrint" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    GoPrint
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/theaksy/goprint-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    theaksy/goprint-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install, update and remove
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-print/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first sublimation print
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/window/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A tour of the window
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../workflows/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/mug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sublimation mug
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/borderless-photo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Borderless 4×6 photo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/contact-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting mixed sizes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/names-and-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Names and order lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coasters, ornaments and shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/print-and-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Print and cut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/qr-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QR codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/tapered-cups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tapered cups and tumblers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/from-applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printing from other applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/hot-folders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hot folders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/press-proof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Press proof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/screen-print-film/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screen-print film
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/spot-colours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spot colours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/check-printer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checking a printer against its profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/colour-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colour management basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing and checking profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/driver-colour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turning off driver colour management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/sublimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sublimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/borderless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Borderless printing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/consistency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consistent colour between prints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../window/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Window settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../presets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart make
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-convert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint convert
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-decode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct decode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-linearise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct linearise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ghostscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ghostscript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp query
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp send
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp uninstall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-print" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint print
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer cancel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-caps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer caps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-ink-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer ink-cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-raw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer raw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-set-ink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer set-ink
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile inspect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint proof
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint qr
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint restore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-separations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint separations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot add
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock add
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock new
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint version
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preset-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preset files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper stock files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files and folders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../help/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Help
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy and security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../developers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building and testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/printer-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a printer model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developers/docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing these docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-about" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart make
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-chart-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint chart verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-convert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint convert
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct chart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-decode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct decode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-linearise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct linearise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-direct-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint direct model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ghostscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ghostscript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp query
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp send
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-ipp-uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint ipp uninstall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-job-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint job validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-preset-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint preset show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-print" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint print
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer cancel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-caps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer caps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-ink-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer ink-cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-raw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer raw
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-set-ink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer set-ink
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printer-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printer setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-printers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint printers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile inspect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-profile-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint profile verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint proof
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint qr
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint restore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-separations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint separations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot add
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-spot-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint spot remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock add
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock new
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock remove
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-stock-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint stock show
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goprint-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        goprint version
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<!-- Generated by `goprint docs`; do not edit by hand. -->
+
+<h1 id="command-line-reference">Command-line reference<a class="headerlink" href="#command-line-reference" title="Permanent link">&para;</a></h1>
+<p>GoPrint RIP: colour-managed printing with exact, repeatable control.</p>
+<p>Flags every command takes:</p>
+<div class="highlight"><pre><span></span><code>      --log-json              log as JSON lines (with each job's trace ID), for tools
+      --pdf-password string   password for password-protected PDFs (or set GOPRINT_PDF_PASSWORD)
+  -v, --verbose               log progress to stderr
+</code></pre></div>
+<h2 id="goprint-about">goprint about<a class="headerlink" href="#goprint-about" title="Permanent link">&para;</a></h2>
+<p>Shows GoPrint's version and build, the components it is built from and their licences, and where to find help.</p>
+<p>GoPrint is free to use. If you find it useful, please consider a donation: donors receive a supporter file,
+which you add with --supporter. It unlocks nothing; it only lets GoPrint say thank you.</p>
+<div class="highlight"><pre><span></span><code>goprint about [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help               help for about
+      --supporter string   add the supporter file you received for a donation
+</code></pre></div>
+<h2 id="goprint-backup">goprint backup<a class="headerlink" href="#goprint-backup" title="Permanent link">&para;</a></h2>
+<p>Saves printers and their prices, presets, profiles, spot colours, hot folders and the print history
+to one zip file (the API token is left out). Restore it on the new PC with 'goprint restore'.</p>
+<div class="highlight"><pre><span></span><code>goprint backup [file.zip] [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for backup
+</code></pre></div>
+<h2 id="goprint-chart">goprint chart<a class="headerlink" href="#goprint-chart" title="Permanent link">&para;</a></h2>
+<p>Charts for checking or building printer profiles (phase 6).</p>
+<ol>
+<li>'goprint chart make' writes chart pages (TIFF) and chart.ti1, the patch list.</li>
+<li>Print the pages with colour management off, at actual size:
+     goprint print chart/page-*.tif --profile none --scaling actual --printer "..."
+   For sublimation, press the print as you would a real job.</li>
+<li>Measure the chart with your instrument's software, saving CGATS text
+   with SAMPLE_ID or SAMPLE_LOC and Lab or XYZ values.</li>
+<li>'goprint chart verify' compares the measurements with a profile.</li>
+<li>'goprint chart build' makes a new profile from the measurements; check
+   it with 'chart verify' on a second, different chart.</li>
+</ol>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for chart
+</code></pre></div>
+<h2 id="goprint-chart-build">goprint chart build<a class="headerlink" href="#goprint-chart-build" title="Permanent link">&para;</a></h2>
+<p>Builds an ICC printer profile (RGB, version 2, Lab tables) from a printed
+and measured chart, in GoPrint itself: no other software is needed.</p>
+<p>Use a chart of 400 patches or more ('chart make --patches 800' is better),
+printed with colour management off and, for sublimation, pressed as a real
+job. Then check the new profile with 'chart verify' on a different chart:
+the fit reported here only shows how well it follows its own patches.</p>
+<div class="highlight"><pre><span></span><code>goprint chart build &lt;measurements.txt&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint chart build measured.txt --chart et2862/chart.ti1 -o "ET2862 mugs.icc" --description "ET2862 sublimation, mug paper"
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --chart string         chart.ti1 from 'chart make', to match measurements without device values
+      --copyright string     copyright text
+      --description string   profile name shown in applications (default: the file name)
+      --grid int             device grid points per channel (9 to 33) (default 17)
+  -h, --help                 help for build
+      --inverse-grid int     colour grid points per channel (17 to 65) (default 33)
+  -o, --output string        profile to write (.icc, required)
+      --smoothing float      smoothing: raise for noisy measurements (default 1)
+</code></pre></div>
+<h2 id="goprint-chart-make">goprint chart make<a class="headerlink" href="#goprint-chart-make" title="Permanent link">&para;</a></h2>
+<p>Write a chart's pages and its patch list</p>
+<div class="highlight"><pre><span></span><code>goprint chart make [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint chart make -o et2862-check --patches 400 --paper A4
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --dpi float        image resolution (default 300)
+      --grey-steps int   neutral ramp steps (default 21)
+  -h, --help             help for make
+      --margin float     page margin in mm (default 10)
+  -o, --out string       output folder (default "chart")
+      --paper string     paper size (default "A4")
+      --patch float      patch size in mm (default 7)
+      --patches int      number of patches (default 400)
+      --randomise        shuffle patch positions (default true)
+      --seed uint        shuffle seed (default 1)
+      --space string     device space: RGB or GRAY (default "RGB")
+      --title string     title printed on the chart (default "GoPrint chart")
+</code></pre></div>
+<h2 id="goprint-chart-verify">goprint chart verify<a class="headerlink" href="#goprint-chart-verify" title="Permanent link">&para;</a></h2>
+<p>Compare a measured chart with a printer profile (ΔE2000 report)</p>
+<div class="highlight"><pre><span></span><code>goprint chart verify &lt;measurements.txt&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint chart verify measured.txt --chart et2862-check/chart.ti1 -p "InkOwl PD ET2862 ALT v2.icm"
+  goprint chart verify measured.ti3 -p my-printer.icc --json
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --chart string     chart.ti1 from 'chart make', to match measurements without device values
+  -h, --help             help for verify
+      --json             print the report as JSON
+  -p, --profile string   printer profile (required)
+      --worst int        list this many of the largest errors (default 10)
+</code></pre></div>
+<h2 id="goprint-convert">goprint convert<a class="headerlink" href="#goprint-convert" title="Permanent link">&para;</a></h2>
+<p>Convert an image between ICC profiles at its own resolution</p>
+<div class="highlight"><pre><span></span><code>goprint convert &lt;input&gt; &lt;output.tif|output.png&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint convert photo.jpg proof.tif --profile "InkOwl PD ET2862 ALT v2.icm"
+  goprint convert scan.tif web.png --profile srgb --intent perceptual --bits 8
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --bits int                bits per sample: 8 or 16 (default 16)
+      --bpc                     black point compensation (default true)
+  -h, --help                    help for convert
+      --intent string           perceptual, relative, saturation, absolute (default "relative")
+  -p, --profile string          destination profile (required)
+      --source-profile string   source profile (default: embedded, else sRGB/sGray)
+</code></pre></div>
+<h2 id="goprint-direct">goprint direct<a class="headerlink" href="#goprint-direct" title="Permanent link">&para;</a></h2>
+<p>Direct mode prints in the printer's own language instead of through its driver. It is being built:
+these tools read a stream the Epson driver wrote to a file, to learn a printer's commands, and check
+model files. Nothing here sends anything to a printer.</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for direct
+</code></pre></div>
+<h2 id="goprint-direct-chart">goprint direct chart<a class="headerlink" href="#goprint-direct-chart" title="Permanent link">&para;</a></h2>
+<p>Writes a chart of ramps, one per ink, each patch printed with that ink alone (no separation, no curve),
+as the printer's own language, to a file; and a CSV beside it listing the patches, with a column for
+each patch's measured L*. Print the chart, let it dry (press it, for sublimation), measure, fill in
+the CSV and give it to 'goprint direct linearise'. Nothing is sent to a printer.</p>
+<div class="highlight"><pre><span></span><code>goprint direct chart [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint direct chart --model "Epson ET-2860 Series" --paper A4 -o chart.prn
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help            help for chart
+      --model string    the printer model (see 'goprint direct model')
+  -o, --output string   chart file to write (.prn); the CSV goes beside it
+      --paper string    paper size (default "A4")
+      --patch float     patch size, mm (default 10)
+      --screen string   screening: diffusion, jjn, stucki, bluenoise, ordered (default "diffusion")
+      --steps int       patches per ink, paper to full ink (default 11)
+</code></pre></div>
+<h2 id="goprint-direct-decode">goprint direct decode<a class="headerlink" href="#goprint-direct-decode" title="Permanent link">&para;</a></h2>
+<p>List the commands in an ESC/P2 stream (a print-to-file capture)</p>
+<div class="highlight"><pre><span></span><code>goprint direct decode &lt;stream.prn&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --analyse          instead, report how the stream lays its dots: nozzles, feeds, passes, dot codes
+      --bands            also list each raster band
+      --dpi int          for --preview: resolution of the picture (default 150)
+  -h, --help             help for decode
+      --model string     for --preview: the printer model, to line up its colours and weigh its dot sizes
+      --preview string   instead, draw the dots as a PNG picture of the page
+</code></pre></div>
+<h2 id="goprint-direct-linearise">goprint direct linearise<a class="headerlink" href="#goprint-direct-linearise" title="Permanent link">&para;</a></h2>
+<p>Reads printed and measured ramps and writes the curves that make equal steps print as equal steps
+of L* (or density), reporting where more ink stops making a difference. Two kinds of file:
+  - the CSV 'goprint direct chart' wrote, with the L* column filled in: a curve for every ink;
+  - a CSV of one ink: ink percent (0 to 100) and the measurement, one patch a line (name it with --ink).
+Repeats are averaged; paper (0) to full ink (100) is needed. Give the result to direct-mode jobs
+with 'goprint print --linearisation'.</p>
+<div class="highlight"><pre><span></span><code>goprint direct linearise &lt;ramp.csv&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint direct linearise chart.csv -o et2860-matte.json
+  goprint direct linearise cyan-ramp.csv --ink C -o cyan.json
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help             help for linearise
+      --ink string       for a one-ink CSV: the ink's name (K, C, M, Y …)
+      --measure string   what the second column holds: lstar or density (default "lstar")
+  -o, --output string    curves file to write (default: print it)
+</code></pre></div>
+<h2 id="goprint-direct-model">goprint direct model<a class="headerlink" href="#goprint-direct-model" title="Permanent link">&para;</a></h2>
+<p>Check a direct-mode printer model file</p>
+<div class="highlight"><pre><span></span><code>goprint direct model &lt;model.json&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for model
+</code></pre></div>
+<h2 id="goprint-docs">goprint docs<a class="headerlink" href="#goprint-docs" title="Permanent link">&para;</a></h2>
+<p>Writes cli.md (every command and flag) and job-file.md, preset-file.md and
+media-file.md (every field of those files, from their JSON Schemas) into the
+folder, for the documentation site.</p>
+<div class="highlight"><pre><span></span><code>goprint docs &lt;folder&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help         help for docs
+      --man string   also write the goprint(1) man page into this folder
+</code></pre></div>
+<h2 id="goprint-ghostscript">goprint ghostscript<a class="headerlink" href="#goprint-ghostscript" title="Permanent link">&para;</a></h2>
+<p>EPS and PostScript files print through Ghostscript, a separate free program (ghostscript.com; AGPL).
+GoPrint runs it only once you choose it here (or set GOPRINT_GS), and only version 10 or later.</p>
+<p>With no arguments, shows the Ghostscript in use. --find lists the ones installed in the usual places.</p>
+<div class="highlight"><pre><span></span><code>goprint ghostscript [path to gswin64c.exe or gs] [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint ghostscript --find
+  goprint ghostscript "C:\Program Files\gs\gs10.04.0\bin\gswin64c.exe"
+  goprint ghostscript --off
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --find   list the Ghostscript programs installed in the usual places (runs each with --version)
+  -h, --help   help for ghostscript
+      --off    stop using Ghostscript
+</code></pre></div>
+<h2 id="goprint-ipp">goprint ipp<a class="headerlink" href="#goprint-ipp" title="Permanent link">&para;</a></h2>
+<p>GoPrint runs a printer on this computer (IPP Everywhere, loopback only) that
+any application can print to. Jobs arrive in an inbox; the desktop app shows
+them for layout, proofing and printing. The desktop app runs the printer
+itself while it is open; 'ipp serve' runs it without the window.</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for ipp
+</code></pre></div>
+<h2 id="goprint-ipp-install">goprint ipp install<a class="headerlink" href="#goprint-ipp-install" title="Permanent link">&para;</a></h2>
+<p>Add the GoPrint printer to Windows, or to CUPS on Linux and macOS, so applications can print to it</p>
+<div class="highlight"><pre><span></span><code>goprint ipp install [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help          help for install
+      --name string   printer name in the system (default "GoPrint")
+</code></pre></div>
+<h2 id="goprint-ipp-jobs">goprint ipp jobs<a class="headerlink" href="#goprint-ipp-jobs" title="Permanent link">&para;</a></h2>
+<p>List jobs received from applications</p>
+<div class="highlight"><pre><span></span><code>goprint ipp jobs [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for jobs
+</code></pre></div>
+<h2 id="goprint-ipp-query">goprint ipp query<a class="headerlink" href="#goprint-ipp-query" title="Permanent link">&para;</a></h2>
+<p>GoPrint prints to IPP Everywhere printers on the network without a driver:
+name one by its URI, e.g. --printer ipp://192.168.1.20/ipp/print. This shows
+the paper sizes, margins, resolutions and colour it offers.</p>
+<p>On Linux and macOS a CUPS queue's name works too: CUPS serves each queue as
+an IPP printer.</p>
+<div class="highlight"><pre><span></span><code>goprint ipp query &lt;ipp://printer/ipp/print | CUPS queue&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint ipp query ipp://192.168.1.20/ipp/print
+  goprint ipp query Office_Laser   # a CUPS queue
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for query
+</code></pre></div>
+<h2 id="goprint-ipp-send">goprint ipp send<a class="headerlink" href="#goprint-ipp-send" title="Permanent link">&para;</a></h2>
+<p>Send a PNG or JPEG to the GoPrint printer over IPP. With --page the image is
+first drawn, fitted to 80 % of the page, onto a white page of that size and
+sent as PWG Raster, the way Windows sends what applications print.</p>
+<div class="highlight"><pre><span></span><code>goprint ipp send &lt;image&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --dpi int       page resolution with --page (default 150)
+  -h, --help          help for send
+      --name string   job name (default: the file name)
+      --page string   draw the image on a page of this paper size and send PWG Raster, e.g. A4
+</code></pre></div>
+<h2 id="goprint-ipp-serve">goprint ipp serve<a class="headerlink" href="#goprint-ipp-serve" title="Permanent link">&para;</a></h2>
+<p>Run the printer until stopped (Ctrl+C)</p>
+<div class="highlight"><pre><span></span><code>goprint ipp serve [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for serve
+</code></pre></div>
+<h2 id="goprint-ipp-uninstall">goprint ipp uninstall<a class="headerlink" href="#goprint-ipp-uninstall" title="Permanent link">&para;</a></h2>
+<p>Remove the GoPrint printer from Windows or CUPS</p>
+<div class="highlight"><pre><span></span><code>goprint ipp uninstall [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help          help for uninstall
+      --name string   printer name in the system (default "GoPrint")
+</code></pre></div>
+<h2 id="goprint-job">goprint job<a class="headerlink" href="#goprint-job" title="Permanent link">&para;</a></h2>
+<p>Validate job files and show schemas</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for job
+</code></pre></div>
+<h2 id="goprint-job-schema">goprint job schema<a class="headerlink" href="#goprint-job-schema" title="Permanent link">&para;</a></h2>
+<p>Print a JSON Schema</p>
+<div class="highlight"><pre><span></span><code>goprint job schema [job|preset|media] [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for schema
+</code></pre></div>
+<h2 id="goprint-job-validate">goprint job validate<a class="headerlink" href="#goprint-job-validate" title="Permanent link">&para;</a></h2>
+<p>Check job files; exits 1 if any is invalid</p>
+<div class="highlight"><pre><span></span><code>goprint job validate &lt;job.json&gt;... [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for validate
+</code></pre></div>
+<h2 id="goprint-papers">goprint papers<a class="headerlink" href="#goprint-papers" title="Permanent link">&para;</a></h2>
+<p>List built-in paper sizes</p>
+<div class="highlight"><pre><span></span><code>goprint papers [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for papers
+</code></pre></div>
+<h2 id="goprint-preset">goprint preset<a class="headerlink" href="#goprint-preset" title="Permanent link">&para;</a></h2>
+<p>List, check and show presets</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for preset
+</code></pre></div>
+<h2 id="goprint-preset-list">goprint preset list<a class="headerlink" href="#goprint-preset-list" title="Permanent link">&para;</a></h2>
+<p>List the presets found by name (yours first, then the shipped ones)</p>
+<div class="highlight"><pre><span></span><code>goprint preset list [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for list
+</code></pre></div>
+<h2 id="goprint-preset-show">goprint preset show<a class="headerlink" href="#goprint-preset-show" title="Permanent link">&para;</a></h2>
+<p>Validate a preset and print the job settings it produces</p>
+<div class="highlight"><pre><span></span><code>goprint preset show &lt;preset&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for show
+</code></pre></div>
+<h2 id="goprint-print">goprint print<a class="headerlink" href="#goprint-print" title="Permanent link">&para;</a></h2>
+<p>Print images through the colour pipeline.</p>
+<p>The virtual printer (the default) writes per-channel 16-bit TIFF separations,
+a composite TIFF with the output profile embedded, and a manifest.json with
+input and output hashes.</p>
+<p>Any other name is an installed printer, printed in driver mode: GoPrint
+applies the output profile and sends RGB with Windows colour management
+off. The driver's OWN colour correction must also be off: set it once with
+'goprint printer setup' and pass the saved file with --driver-settings.
+For real printers, page size, resolution and hardware margins come from the
+driver; the job's margins are kept if larger.</p>
+<p>Settings are layered: defaults, then --preset, then --job, then any flags
+you set. Sublimation presets mirror by default and record substrate and
+press settings in the job and its manifest. A printer marked as holding
+sublimation ink ('goprint printer set-ink') accepts only sublimation jobs.</p>
+<div class="highlight"><pre><span></span><code>goprint print [image...] [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint print photo.jpg --profile "InkOwl PD ET2862 ALT v2.icm" --paper A4 --dpi 720 --mirror
+  goprint print --job mug.json --out run2
+  goprint print photo.jpg --paper 4x6 --save-job photo-job.json --dry-run
+  goprint print mug.png --printer "EPSON ET-2860 Series" --driver-settings et2860.devmode --mirror
+  goprint print photo.jpg --printer "Microsoft Print to PDF" --to-file proof.pdf
+  goprint print *.jpg --template contact --marks crop          # contact sheet
+  goprint print a.jpg b.jpg --template nup --cols 2 --rows 2 --copies 2 --gap 5
+  goprint print logo.png --template step --cell 50x50 --gap 3 --marks crop --bleed 2
+  goprint print --orders today.csv --template nest --paper A4 --preset sublimation-a4   # an order list, packed
+  goprint print photo.jpg --template poster --poster-width 900 --paper A4
+  goprint print logo.png --spot "Brand Red" --spot "#00A0E0=62,-18,-40"
+  goprint print brochure.pdf --pages 1-2 --scaling actual          # PDF pages at their real size
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --anchor string             center or n, ne, e, se, s, sw, w, nw (default "center")
+      --auto-levels               set each image's levels from its own darkest and lightest tones
+      --background string         colour (#rrggbb) for transparent parts of images, which otherwise print as paper (no ink)
+      --black-only                ask the driver for black and white (black ink only on most printers); prints neutral greys
+      --bleed float               bleed in mm: the image extends this far past its crop marks
+      --bleed-mode string         how the bleed is filled: enlarge (grow the image), mirror (reflect its edges) or stretch (repeat its edge pixels) (default "enlarge")
+      --border string             draw a border inside each image's edge (round its --shape): #rrggbb[:W], W its width in % of the shorter side (3 if not given)
+      --borderless                print to the paper's edges, with overspray (the driver must allow borderless)
+      --bpc                       black point compensation (default true)
+      --brightness float          image correction: brightness, -100 to 100
+      --bw string                 black and white: neutral, warm, cool, sepia, tint (--tone-hue, --tone-strength); off for colour
+      --caption string            caption under each image: {name}, {file}, {index}, {w}, {h}
+      --caption-pt float          caption size in points (default 8)
+      --cell string               step and repeat cell size in mm, e.g. 50x50
+      --cols int                  grid columns (nup, contact; a maximum for step; 0: automatic)
+      --contrast float            image correction: contrast, -100 to 100
+      --copies int                copies of each image (default 1)
+      --cut-contour               cut file: follow each image's artwork (what is not paper white) instead of its trim box
+      --cut-file string           also write an SVG cut file (trim boxes, or each image's --shape; registration targets) for print and cut
+      --cut-offset float          cut file: how far outside the artwork a contour cut runs, in mm (0 to 10)
+      --cyan-red float            colour balance: -100 (cyan) to 100 (red)
+      --dots                      direct mode: also write each ink's screened dots as TIFFs into --out
+      --dpi string                device resolution, e.g. 720 or 1440x720 (default "720")
+      --driver-settings string    driver settings file saved by 'goprint printer setup'
+      --dry-run                   validate (and save) the job without printing; for a direct: printer, also render it and report the ink it would lay
+      --duplex string             manual: print the odd pages, wait while you turn the sheets over, then print the even pages
+      --fade float                fade each image's edge (round its --shape) softly to paper over this % of its shorter side
+      --fill                      then more copies of each image in turn until the last page is full (nup, contact, nest)
+      --filter string             resampling filter: lanczos3, mitchell, bicubic, bilinear, nearest (default "lanczos3")
+      --force                     print even if the job kind does not match the printer's ink
+      --gamma float               image correction: mid-tone gamma, 0.2 to 5 (above 1 is lighter) (default 1)
+      --gap float                 gap between images in mm
+      --halftone string           film halftone: lpi[,angle[,dot]], dot round, ellipse, square, line or fm (stochastic), e.g. 55,22.5,ellipse; 0 for off
+  -h, --help                      help for print
+      --ink-limit float           most ink in one place, percent (100–400; 0 none): for transfer papers that bleed or ghost
+      --intent string             rendering intent: perceptual, relative, saturation, absolute (default "relative")
+      --job string                load settings from a job file
+      --linearisation string      direct mode: ink curves made by 'goprint direct linearise'
+      --magenta-green float       colour balance: -100 (magenta) to 100 (green)
+      --manifest string           write the job manifest here (real printers)
+      --margins string            margins in mm: one value, or top,right,bottom,left (default "3")
+      --marks string              printer's marks: crop, registration, strip, cut (cut lines round each image), comma-separated, or none
+      --media-type string         driver paper type by name, e.g. "Epson Matte" (see 'goprint printer caps')
+      --mirror                    mirror the page (sublimation and film)
+      --names string              file of names, one per line, or a CSV with a "name" column: each image prints once per name
+      --negative                  print a negative (film)
+      --no-composite              write only per-channel separations
+      --orders string             order list: a CSV with an Image (or File, Design) column and optional Copies, Name and Note columns; each row's design is printed, a name on it once per copy
+  -o, --out string                virtual printer output folder (default "goprint-out")
+      --overspray float           borderless: how far in mm the image runs past each paper edge (default 2)
+      --pages string              for PDFs: the pages to print, such as 1,3-5 (default: every page)
+      --paper string              paper size: A4, Letter, 4x6, A3+, or 210x297mm / 8.5x11in; roll:610 (or roll:610x3000mm, the longest page) for roll paper cut to the layout's length (default "A4")
+      --paper-type string         kind of paper: plain, glossy, matte or fine-art (GoPrint picks the driver's paper type for it)
+      --pdf-box string            PDF pages: the page box to print: crop (as viewers show), trim (the finished size), bleed, media or art (default "crop")
+      --percent float             scale to this percent of actual size
+      --poster-overlap float      poster: overlap between tiles in mm (default 10)
+      --poster-width float        poster: finished width in mm
+      --preset string             apply a preset (a file, or a shipped or saved preset by name, e.g. sublimation-mug) before the job and flags
+      --printer string            printer: virtual, an installed printer's name, or an IPP Everywhere printer's URI (ipp://host/ipp/print) (default "virtual")
+  -p, --profile string            output (printer) profile: file, system profile name, or srgb (default "srgb")
+      --proof-intent string       with --simulate: absolute (print its paper white) or relative (default "absolute")
+      --rotate string             auto, 0, 90, 180, 270 (default "auto")
+      --rows int                  grid rows (nup, contact; a maximum for step; 0: automatic)
+      --saturation float          image correction: saturation, -100 (grey) to 100
+      --save-job string           save the final settings as a job file
+      --scaling string            fit, fill, actual (default "fit")
+      --shape string              cut each image to a shape: circle (the oval filling it), or rounded[:R] (corners of R% of the shorter side, 10 if not given)
+      --sharpen string            output sharpening: amount[,radius mm], e.g. 0.8 or 1,0.15; 0 for off
+      --simulate string           proof another printing condition: profile of the press to simulate, e.g. ISOcoated_v2_eci.icc
+      --source-profile string     override the images' source profile
+      --spot stringArray          print a spot colour by its Lab value: a name from 'goprint spot list', or #RRGGBB=L,a,b (repeatable)
+      --stock string              paper stock by name ('goprint stock list'): its paper type, profile, ink limit and dry time
+      --taper string              bend each image for a tapered cup: TOPxBOTTOMxHEIGHT in mm (the printed band's diameters and height), e.g. 90x60x150
+      --template string           page layout: single, nup, contact, step, poster, nest (pack sizes onto few pages) (default "single")
+      --text string               text to draw on each image ("\n" starts a new line; {name} is replaced by each of --names)
+      --text-arc float            bend the text round a circle: the degrees it spans, positive arching up (the top of a round coaster), negative curving down (the bottom)
+      --text-colour string        text colour, #rrggbb (default "#000000")
+      --text-fit float            the widest the text may be, as a fraction of the image width (e.g. 0.9): longer text is made smaller; 0 for no limit
+      --text-font string          text font: a font file, or "bold" (default Go Sans)
+      --text-outline string       draw a line of this colour (#rrggbb) round the letters
+      --text-outline-size float   the outline's thickness, % of the text size (default 6)
+      --text-pos string           centre of the text, x,y as fractions of the image (0,0 top left) (default "0.5,0.85")
+      --text-size float           text size, % of the image height (default 10)
+      --to-file string            send a real printer's output to this file instead of the device
+      --tone-hue float            black-and-white tint hue, 0 to 360 degrees (0 red, 60 yellow, 120 green, 240 blue); with --bw tint (default 35)
+      --tone-strength float       black-and-white tint strength, 0 to 100; with --bw tint (default 50)
+      --tray string               paper source, by the driver's name (see 'goprint printer caps')
+      --wait                      wait for the spooler to finish the job (real printers) (default true)
+      --wait-timeout duration     how long to wait for the spooler (default 5m0s)
+      --white string              white ink plate (DTF, white-ink printers): both (each page, then its white), white (white pages only), colour (colour only) or off
+      --white-choke float         keep the white this many mm inside the colour's edge (0–2)
+      --white-density float       white ink in % (1–100) (default 100)
+      --white-from string         where the white goes: ink (where colour prints) or image (under each whole image) (default "ink")
+      --yellow-blue float         colour balance: -100 (yellow) to 100 (blue)
+  -y, --yes                       print to the preset's or job file's printer without asking (for scripts)
+</code></pre></div>
+<h2 id="goprint-printer">goprint printer<a class="headerlink" href="#goprint-printer" title="Permanent link">&para;</a></h2>
+<p>Printer capabilities, driver settings and jobs</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for printer
+</code></pre></div>
+<h2 id="goprint-printer-cancel">goprint printer cancel<a class="headerlink" href="#goprint-printer-cancel" title="Permanent link">&para;</a></h2>
+<p>Cancel a queued or printing job</p>
+<div class="highlight"><pre><span></span><code>goprint printer cancel &lt;printer&gt; &lt;job-id&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for cancel
+</code></pre></div>
+<h2 id="goprint-printer-caps">goprint printer caps<a class="headerlink" href="#goprint-printer-caps" title="Permanent link">&para;</a></h2>
+<p>Show papers, trays, media types, resolutions and printable area</p>
+<div class="highlight"><pre><span></span><code>goprint printer caps &lt;printer&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for caps
+      --json   output JSON
+</code></pre></div>
+<h2 id="goprint-printer-check">goprint printer check<a class="headerlink" href="#goprint-printer-check" title="Permanent link">&para;</a></h2>
+<p>Asks the printer's driver how it handles common and custom paper sizes,
+borderless printing, paper types and resolutions, and reports what works with
+GoPrint and what to do about what does not. Nothing is printed.</p>
+<p>Use it for a printer GoPrint has not been tried with, and include the report
+when asking for help.</p>
+<div class="highlight"><pre><span></span><code>goprint printer check &lt;printer&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint printer check "Canon MX470 series Printer"
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for check
+      --json   print JSON
+</code></pre></div>
+<h2 id="goprint-printer-geometry">goprint printer geometry<a class="headerlink" href="#goprint-printer-geometry" title="Permanent link">&para;</a></h2>
+<p>Ask the driver what page a GoPrint document with these settings would
+get: its size, resolution and printable area. Nothing is printed.</p>
+<p>Use it to see whether a borderless paper source really prints to the edges
+(hardware margins of 0) and how far the driver enlarges the page.</p>
+<div class="highlight"><pre><span></span><code>goprint printer geometry &lt;printer&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint printer geometry "EPSON ET-2860 Series" --paper 210x99mm --tray "Rear Feed-Borderless"
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --borderless               ask for the driver's borderless paper source
+      --driver-settings string   start from saved driver settings
+  -h, --help                     help for geometry
+      --json                     print JSON
+      --media-type string        paper type, e.g. "Epson Matte"
+      --paper string             paper size, e.g. A4 or 210x99mm
+      --tray string              paper source by name or number, e.g. "Rear Feed-Borderless"
+</code></pre></div>
+<h2 id="goprint-printer-ink-cost">goprint printer ink-cost<a class="headerlink" href="#goprint-printer-ink-cost" title="Permanent link">&para;</a></h2>
+<p>Record the price of a quantity of the printer's ink (a bottle, a cartridge
+or a set: give the price and the millilitres it holds). Prints to that
+printer then report the estimated ink use and its cost.</p>
+<p>In driver mode the estimate comes from the page's coverage, because the
+driver chooses the inks; --ml-per-m2 sets how much ink one channel lays down
+at 100 % over a square metre (default 8). With no flags it shows the
+recorded price.</p>
+<div class="highlight"><pre><span></span><code>goprint printer ink-cost &lt;printer&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint printer ink-cost "EPSON ET-2860 Series" --price 12.99 --ml 100 --currency £
+  goprint printer ink-cost "EPSON ET-2860 Series" --paper-a4 0.45
+  goprint printer ink-cost "EPSON ET-2860 Series" --clear
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --clear             remove the recorded prices
+      --currency string   currency symbol or code shown before costs, e.g. £
+  -h, --help              help for ink-cost
+      --ml float          millilitres the price buys
+      --ml-per-m2 float   ink one channel lays down at 100 % over 1 m² (0: default 8)
+      --paper-a4 float    price of one A4 sheet of the paper used; pages count by their area
+      --price float       price of --ml millilitres of ink
+</code></pre></div>
+<h2 id="goprint-printer-jobs">goprint printer jobs<a class="headerlink" href="#goprint-printer-jobs" title="Permanent link">&para;</a></h2>
+<p>List the printer's queue</p>
+<div class="highlight"><pre><span></span><code>goprint printer jobs &lt;printer&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for jobs
+</code></pre></div>
+<h2 id="goprint-printer-raw">goprint printer raw<a class="headerlink" href="#goprint-printer-raw" title="Permanent link">&para;</a></h2>
+<p>Send a file unchanged to the printer as a RAW spool job (FR-OUT-2).
+The file must be in the printer's own command language. Sending the wrong
+data can waste ink and paper.</p>
+<div class="highlight"><pre><span></span><code>goprint printer raw &lt;printer&gt; &lt;file&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for raw
+</code></pre></div>
+<h2 id="goprint-printer-set-ink">goprint printer set-ink<a class="headerlink" href="#goprint-printer-set-ink" title="Permanent link">&para;</a></h2>
+<p>Record which ink a printer holds, so the window offers the presets that suit it and sublimation is kept apart</p>
+<div class="highlight"><pre><span></span><code>goprint printer set-ink &lt;printer&gt; &lt;manufacturer|pigment|dye|sublimation|other&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for set-ink
+</code></pre></div>
+<h2 id="goprint-printer-setup">goprint printer setup<a class="headerlink" href="#goprint-printer-setup" title="Permanent link">&para;</a></h2>
+<p>Open the printer driver's own settings dialog, then save what you chose
+to a file that jobs and presets refer to (printer.driverSettings).</p>
+<p>Use it to set what only the driver knows: paper type, print quality, and the
+driver's own colour correction, which must be OFF when GoPrint manages
+colour. GoPrint still sets paper size, resolution, orientation and Windows
+colour management itself at print time.</p>
+<div class="highlight"><pre><span></span><code>goprint printer setup &lt;printer&gt; --save &lt;file&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint printer setup "EPSON ET-2860 Series" --save et2860-sublimation.devmode
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --from string         start from previously saved settings
+  -h, --help                help for setup
+      --media-type string   pre-select this paper type, e.g. "Epson Matte"
+      --paper string        pre-select this paper size, e.g. A4 or 210x99mm
+      --save string         file to save the settings to (required)
+</code></pre></div>
+<h2 id="goprint-printers">goprint printers<a class="headerlink" href="#goprint-printers" title="Permanent link">&para;</a></h2>
+<p>List installed printers</p>
+<div class="highlight"><pre><span></span><code>goprint printers [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for printers
+      --json   output JSON
+</code></pre></div>
+<h2 id="goprint-profile">goprint profile<a class="headerlink" href="#goprint-profile" title="Permanent link">&para;</a></h2>
+<p>Inspect, validate and list ICC profiles</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for profile
+</code></pre></div>
+<h2 id="goprint-profile-inspect">goprint profile inspect<a class="headerlink" href="#goprint-profile-inspect" title="Permanent link">&para;</a></h2>
+<p>Show a profile's details. <profile> is a file path, a built-in name (srgb, sgray), or a file name in the system colour folder.</p>
+<div class="highlight"><pre><span></span><code>goprint profile inspect &lt;profile&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for inspect
+      --json   output JSON
+</code></pre></div>
+<h2 id="goprint-profile-list">goprint profile list<a class="headerlink" href="#goprint-profile-list" title="Permanent link">&para;</a></h2>
+<p>List profiles installed in the system colour folders</p>
+<div class="highlight"><pre><span></span><code>goprint profile list [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for list
+</code></pre></div>
+<h2 id="goprint-profile-validate">goprint profile validate<a class="headerlink" href="#goprint-profile-validate" title="Permanent link">&para;</a></h2>
+<p>Check profiles against ICC.1; exits 1 if any has errors</p>
+<div class="highlight"><pre><span></span><code>goprint profile validate &lt;profile&gt;... [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for validate
+</code></pre></div>
+<h2 id="goprint-profile-verify">goprint profile verify<a class="headerlink" href="#goprint-profile-verify" title="Permanent link">&para;</a></h2>
+<p>Compare a profile's predictions with the spectrophotometer readings
+embedded in it (ArgyllCMS profiles carry them in 'targ'/'CIED').</p>
+<p>"Relative" is the profile's fitting error. "Absolute" also depends on the
+profile's media white tag; if that tag disagrees with the measured paper
+white, absolute colorimetric output and paper-white soft proofs will show
+the wrong paper colour.</p>
+<div class="highlight"><pre><span></span><code>goprint profile verify &lt;profile&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for verify
+      --json   output JSON
+</code></pre></div>
+<h2 id="goprint-proof">goprint proof<a class="headerlink" href="#goprint-proof" title="Permanent link">&para;</a></h2>
+<p>Renders the image through the printer profile and back to a display
+profile, so the file shows the print's gamut, paper white and ink black.</p>
+<p>--paper-white measured uses the paper white measured in the profile's own
+characterisation data; use it when 'goprint profile verify' reports that the
+profile's white tag is wrong. tag uses the white tag; off shows paper as the
+display's white.</p>
+<div class="highlight"><pre><span></span><code>goprint proof &lt;input&gt; &lt;proof.png|proof.tif&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint proof photo.jpg proof.png -p "InkOwl PD ET2862 ALT v2.icm" --gamut-warning
+  goprint proof photo.jpg proof.png -p sublishop.icm --intent perceptual --display monitor
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --bpc                     black point compensation, as the print will use (default true)
+      --compare string          also show the original: side (side by side) or split (left original, right proof)
+      --display string          display profile: srgb, monitor, or a profile (default "srgb")
+      --gamut-threshold float   ΔE00 beyond which a colour is out of gamut, for profiles without a gamt tag (default 3)
+      --gamut-warning           paint colours the printer cannot reach
+  -h, --help                    help for proof
+      --intent string           print intent: perceptual, relative, saturation, absolute (default "relative")
+      --paper-white string      paper simulation: measured, tag, off (default "measured")
+  -p, --profile string          printer profile (required)
+      --source-profile string   source profile (default: embedded, else sRGB/sGray)
+      --warning-colour string   gamut warning colour, hex RGB (default "ff00ff")
+</code></pre></div>
+<h2 id="goprint-qr">goprint qr<a class="headerlink" href="#goprint-qr" title="Permanent link">&para;</a></h2>
+<p>Make a QR code as a PNG that prints at --size mm across (white quiet zone
+included), to print on its own or to add to a layout like any image.</p>
+<p>Wi-Fi details follow the usual form, e.g. "WIFI:T:WPA;S:MyNetwork;P:secret;;".</p>
+<div class="highlight"><pre><span></span><code>goprint qr TEXT [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint qr https://example.com/shop -o shop-qr.png --size 40
+  goprint print shop-qr.png --template step --cell 40x40 --gap 3
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --colour string   colour of the code, #rrggbb (keep it dark) (default "#000000")
+  -h, --help            help for qr
+      --level string    error correction: L, M, Q or H (higher survives more wear, but is denser) (default "M")
+  -o, --out string      the PNG to write
+      --size float      printed width in mm, quiet zone included (10 to 500) (default 30)
+</code></pre></div>
+<h2 id="goprint-restore">goprint restore<a class="headerlink" href="#goprint-restore" title="Permanent link">&para;</a></h2>
+<p>Restores a backup made with 'goprint backup' or the app: settings of the same name are replaced,
+others are kept. Close the GoPrint app first, or restart it afterwards.</p>
+<div class="highlight"><pre><span></span><code>goprint restore &lt;file.zip&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for restore
+  -y, --yes    restore without asking
+</code></pre></div>
+<h2 id="goprint-separations">goprint separations<a class="headerlink" href="#goprint-separations" title="Permanent link">&para;</a></h2>
+<p>Converts an image to a CMYK (or n-colour) printer profile and writes one
+grey image per ink (black = full ink), a coverage heat map, and statistics:
+each ink's mean coverage and the highest total coverage. --limit checks a
+total area coverage limit (TAC), painting areas above it magenta.</p>
+<div class="highlight"><pre><span></span><code>goprint separations &lt;image&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint separations poster.tif -p isocoated-v2-eci.icc --limit 330 -o seps
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --bpc                     black point compensation (default true)
+  -h, --help                    help for separations
+      --intent string           rendering intent (default "perceptual")
+      --limit float             total area coverage limit in percent, e.g. 300
+  -o, --out string              output folder (default "separations")
+  -p, --profile string          CMYK or n-colour printer profile (required)
+      --source-profile string   source profile (default: embedded, else sRGB/sGray)
+</code></pre></div>
+<h2 id="goprint-spot">goprint spot<a class="headerlink" href="#goprint-spot" title="Permanent link">&para;</a></h2>
+<p>Spot colours print a colour in your images, such as a logo's brand red,
+as an exact Lab value: pixels of the spot's match colour skip the image's
+own conversion and print as the printer profile's closest match to the Lab
+value. Use them with 'goprint print --spot NAME'.</p>
+<p>The library is kept in spots.json in GoPrint's settings folder
+(GOPRINT_SPOTS overrides it).</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for spot
+</code></pre></div>
+<h2 id="goprint-spot-add">goprint spot add<a class="headerlink" href="#goprint-spot-add" title="Permanent link">&para;</a></h2>
+<p>Add a spot colour, or change one</p>
+<div class="highlight"><pre><span></span><code>goprint spot add &lt;name&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint spot add "Brand Red" --match "#E30613" --lab 47,68,48
+  goprint spot add "Sky" --match "#00A0E0" --lab 62,-18,-40 --tolerance 4   # JPEG logo
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help              help for add
+      --lab string        the colour to print, L,a,b (D50)
+      --match string      the colour in your images that stands for the spot, #RRGGBB
+      --tolerance float   how far each channel may be from --match, in 8-bit steps (0 to 64)
+</code></pre></div>
+<h2 id="goprint-spot-list">goprint spot list<a class="headerlink" href="#goprint-spot-list" title="Permanent link">&para;</a></h2>
+<p>List the spot colours</p>
+<div class="highlight"><pre><span></span><code>goprint spot list [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for list
+</code></pre></div>
+<h2 id="goprint-spot-remove">goprint spot remove<a class="headerlink" href="#goprint-spot-remove" title="Permanent link">&para;</a></h2>
+<p>Remove a spot colour</p>
+<div class="highlight"><pre><span></span><code>goprint spot remove &lt;name&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for remove
+</code></pre></div>
+<h2 id="goprint-stock">goprint stock<a class="headerlink" href="#goprint-stock" title="Permanent link">&para;</a></h2>
+<p>A paper stock describes one paper or transfer paper and how it prints:
+the kind of paper, the driver's paper type, the profile made for it, an
+ink limit, how long it needs to dry, and for direct mode its separation,
+screening and ink curves. Presets and jobs name it as media.stock (or
+'goprint print --stock'); its settings apply over the preset's and under
+the job's own.</p>
+<p>Stocks are kept in <code>%AppData%\GoPrint\stock</code> (or GOPRINT_STOCK).</p>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for stock
+</code></pre></div>
+<h2 id="goprint-stock-add">goprint stock add<a class="headerlink" href="#goprint-stock-add" title="Permanent link">&para;</a></h2>
+<p>Check a paper stock file and copy it into the stock folder</p>
+<div class="highlight"><pre><span></span><code>goprint stock add &lt;stock.json&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --force   replace a stock saved under the same name
+  -h, --help    help for add
+</code></pre></div>
+<h2 id="goprint-stock-list">goprint stock list<a class="headerlink" href="#goprint-stock-list" title="Permanent link">&para;</a></h2>
+<p>List the paper stocks</p>
+<div class="highlight"><pre><span></span><code>goprint stock list [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for list
+</code></pre></div>
+<h2 id="goprint-stock-new">goprint stock new<a class="headerlink" href="#goprint-stock-new" title="Permanent link">&para;</a></h2>
+<p>Make a paper stock from flags</p>
+<div class="highlight"><pre><span></span><code>goprint stock new &lt;name&gt; [flags]
+</code></pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>  goprint stock new "Hot transfer A4" --paper-type matte --media-type "Epson Matte" \
+      --profile "InkOwl PD ET2862 ALT v2.icm" --ink-limit 240 --dry 60 --paper A4
+  goprint print mug.png --preset sublimation-mug.json --stock "Hot transfer A4"
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>      --description string     a note on the paper
+      --dry float              seconds the print needs to dry before it is handled or pressed
+      --force                  replace a stock saved under the same name
+  -h, --help                   help for new
+      --ink-limit float        most ink in one place, percent (100–400)
+      --linearisation string   direct mode: ink curves file for this paper
+      --media-type string      the driver's own paper type name (see 'goprint printer caps')
+      --paper string           paper size the stock comes in (A4, 4x6, 210x297mm, or roll:WIDTHxMAXmm)
+      --paper-type string      kind of paper: plain, glossy, matte, fine-art
+      --profile string         the printer profile made for this paper
+      --screen string          direct mode: screening method
+</code></pre></div>
+<h2 id="goprint-stock-remove">goprint stock remove<a class="headerlink" href="#goprint-stock-remove" title="Permanent link">&para;</a></h2>
+<p>Delete a paper stock</p>
+<div class="highlight"><pre><span></span><code>goprint stock remove &lt;name&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for remove
+</code></pre></div>
+<h2 id="goprint-stock-show">goprint stock show<a class="headerlink" href="#goprint-stock-show" title="Permanent link">&para;</a></h2>
+<p>Show a paper stock and where it is kept</p>
+<div class="highlight"><pre><span></span><code>goprint stock show &lt;name&gt; [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for show
+</code></pre></div>
+<h2 id="goprint-version">goprint version<a class="headerlink" href="#goprint-version" title="Permanent link">&para;</a></h2>
+<p>Print the version</p>
+<div class="highlight"><pre><span></span><code>goprint version [flags]
+</code></pre></div>
+<p>Flags:</p>
+<div class="highlight"><pre><span></span><code>  -h, --help   help for version
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../presets/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Presets">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Presets
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../job-file/" class="md-footer__link md-footer__link--next" aria-label="Next: Job files">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Job files
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
