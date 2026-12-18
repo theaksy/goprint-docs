@@ -2163,6 +2163,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#publish-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#generated-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2276,6 +2287,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#publish-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#generated-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2339,6 +2361,14 @@
 .venv/Scripts/mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w">  </span><span class="c1"># into site/</span>
 </code></pre></div>
 <p><code>--strict</code> fails on broken links and missing pages.</p>
+<h2 id="publish-it">Publish it<a class="headerlink" href="#publish-it" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">tools</span><span class="p">\</span><span class="nb">publish-docs</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Python</span> <span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>The source repository is private, so the built site goes to the public
+repository <a href="https://github.com/theaksy/goprint-docs">theaksy/goprint-docs</a>,
+which GitHub Pages serves. The script builds with <code>--strict</code>, replaces that
+repository's files with the new build and pushes. Publish after a release,
+so the site describes the version people have.</p>
 <h2 id="generated-pages">Generated pages<a class="headerlink" href="#generated-pages" title="Permanent link">&para;</a></h2>
 <p>The command-line, job, preset and paper stock references are written by
 GoPrint:</p>
